@@ -1,0 +1,5 @@
+# TODO pre-launch: replace nexora.example with the real domain (also js/config.js → domain)
+User-agent: *
+Allow: /
+
+Sitemap: https://nexora.example/sitemap.xml
