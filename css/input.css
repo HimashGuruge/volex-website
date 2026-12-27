@@ -22,6 +22,28 @@
   body {
     @apply bg-obsidian font-body text-white antialiased;
   }
+
+  /* Task 12: visible keyboard focus on every focusable element (WCAG 2.4.7).
+     Inputs keep their own focus:border-lime utility (utilities layer wins). */
+  a:focus-visible,
+  button:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  [tabindex]:focus-visible {
+    @apply outline-2 outline-offset-2 outline-lime;
+  }
+}
+
+/* ── Reduced motion (Task 12, WCAG 2.3.3) ──────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 /* ── Reusable components (used by every page) ───────────────────────── */
