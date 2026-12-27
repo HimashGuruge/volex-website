@@ -42,14 +42,14 @@ function initFooter() {
 
   const links = [];
   if (CONFIG.contact.email) {
-    links.push(`<a href="mailto:${CONFIG.contact.email}" class="hover:text-lime">${CONFIG.contact.email}</a>`);
+    links.push(`<a href="mailto:${CONFIG.contact.email}" class="hover:text-accent">${CONFIG.contact.email}</a>`);
   }
   for (const [name, url] of Object.entries(CONFIG.contact.social)) {
     if (url) {
-      links.push(`<a href="${url}" target="_blank" rel="noopener" class="capitalize hover:text-lime">${name}</a>`);
+      links.push(`<a href="${url}" target="_blank" rel="noopener" class="capitalize hover:text-accent">${name}</a>`);
     }
   }
-  links.push(`<a href="contact.html" class="hover:text-lime">Send us a message →</a>`);
+  links.push(`<a href="contact.html" class="hover:text-accent">Send us a message →</a>`);
   box.innerHTML = links.join("<br>");
 }
 
@@ -67,10 +67,10 @@ function initContactForm() {
     status.className =
       "mt-6 rounded-lg px-4 py-3 text-sm " +
       (tone === "success"
-        ? "border border-lime/50 bg-lime/10 text-lime"
+        ? "border border-accent/40 bg-accent/10 text-accent"
         : tone === "error"
-          ? "border border-red-400/50 bg-red-400/10 text-red-300"
-          : "border border-white/10 bg-obsidian-2 text-silver");
+          ? "border border-red-400/50 bg-red-400/10 text-red-700"
+          : "border border-ink/10 bg-surface text-muted");
   };
 
   const clearErrors = () => {
@@ -146,15 +146,15 @@ function initContactForm() {
         if (fallbackBox) {
           fallbackBox.classList.remove("hidden");
           fallbackBox.innerHTML =
-            '<p class="text-sm text-silver">Online submission is not connected yet. Your details are ready — send them by email instead:</p>' +
-            '<a href="' + mailto + '" class="mt-3 inline-block text-sm font-semibold text-lime hover:text-lime-600">Open your email app →</a>';
+            '<p class="text-sm text-muted">Online submission is not connected yet. Your details are ready — send them by email instead:</p>' +
+            '<a href="' + mailto + '" class="mt-3 inline-block text-sm font-semibold text-accent hover:text-accent">Open your email app →</a>';
         }
         setStatus("Form validated. Use the email link above to send your inquiry.", "info");
       } else {
         if (fallbackBox) {
           fallbackBox.classList.remove("hidden");
           fallbackBox.innerHTML =
-            '<p class="text-sm text-silver">Online submission is not connected yet and no business email is configured. Please check back soon — we will not pretend your message was sent.</p>';
+            '<p class="text-sm text-muted">Online submission is not connected yet and no business email is configured. Please check back soon — we will not pretend your message was sent.</p>';
         }
         setStatus("Submission unavailable — see the notice above.", "error");
       }

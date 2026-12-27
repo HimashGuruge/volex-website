@@ -161,3 +161,29 @@ test("rebrand: every page title contains VOLEX", () => {
     assert.match(html, /<title>[^<]*VOLEX[^<]*<\/title>/, `${page}: title missing VOLEX`);
   }
 });
+
+// ── VOLEX light-theme guards (Task 2) ──────────────────────────────────
+// The site flipped from dark obsidian/lime to a minimal clean light theme.
+// These guards keep the flip intact: no dark-theme utility may survive in
+// shipped markup, and the compiled stylesheet must define the new tokens.
+// js/app.js is scanned too — it injects footer/badge/status classes that
+// Tailwind compiles via @source, so it is part of the theme surface.
+
+const THEME_FILES = [...PAGES, "js/app.js"];
+
+test("light theme: pages and app.js use light tokens, not dark-theme utilities", () => {
+  for (const file of THEME_FILES) {
+    const body = readFileSync(join(root, file), "utf8");
+    assert.ok(!/bg-obsidian|text-silver|text-white|border-white\//.test(body),
+      `${file}: still uses a dark-theme utility`);
+    assert.ok(!/\btext-lime\b|\bborder-lime\/|\bring-lime\b/.test(body),
+      `${file}: accent text should use text-accent, not electric lime`);
+  }
+});
+
+test("compiled CSS defines the light-theme tokens", () => {
+  const css = readFileSync(join(root, "css", "output.css"), "utf8");
+  assert.match(css, /--color-base/, "output.css: missing --color-base");
+  assert.match(css, /--color-ink/, "output.css: missing --color-ink");
+  assert.match(css, /--color-accent/, "output.css: missing --color-accent");
+});
