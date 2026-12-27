@@ -8,6 +8,8 @@
       "Segoe UI Symbol", "Noto Color Emoji";
     --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
       "Courier New", monospace;
+    --color-red-300: oklch(80.8% 0.114 19.571);
+    --color-red-400: oklch(70.4% 0.191 22.216);
     --color-lime-600: #A8D116;
     --color-white: #fff;
     --spacing: 0.25rem;
@@ -34,6 +36,7 @@
     --text-5xl--line-height: 1;
     --text-6xl: 3.75rem;
     --text-6xl--line-height: 1;
+    --font-weight-normal: 400;
     --font-weight-medium: 500;
     --font-weight-semibold: 600;
     --font-weight-bold: 700;
@@ -260,6 +263,12 @@
   .mt-10 {
     margin-top: calc(var(--spacing) * 10);
   }
+  .mb-2 {
+    margin-bottom: calc(var(--spacing) * 2);
+  }
+  .mb-3 {
+    margin-bottom: calc(var(--spacing) * 3);
+  }
   .block {
     display: block;
   }
@@ -284,11 +293,20 @@
   .h-2 {
     height: calc(var(--spacing) * 2);
   }
+  .h-4 {
+    height: calc(var(--spacing) * 4);
+  }
   .h-16 {
     height: calc(var(--spacing) * 16);
   }
   .w-2 {
     width: calc(var(--spacing) * 2);
+  }
+  .w-4 {
+    width: calc(var(--spacing) * 4);
+  }
+  .w-full {
+    width: 100%;
   }
   .max-w-2xl {
     max-width: var(--container-2xl);
@@ -362,6 +380,9 @@
   .rounded-full {
     border-radius: calc(infinity * 1px);
   }
+  .rounded-lg {
+    border-radius: var(--radius-lg);
+  }
   .border {
     border-style: var(--tw-border-style);
     border-width: 1px;
@@ -380,6 +401,18 @@
       border-color: color-mix(in oklab, var(--color-lime) 40%, transparent);
     }
   }
+  .border-lime\/50 {
+    border-color: color-mix(in srgb, #C9F227 50%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-lime) 50%, transparent);
+    }
+  }
+  .border-red-400\/50 {
+    border-color: color-mix(in srgb, oklch(70.4% 0.191 22.216) 50%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-red-400) 50%, transparent);
+    }
+  }
   .border-silver\/30 {
     border-color: color-mix(in srgb, #B8BBBF 30%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
@@ -395,6 +428,12 @@
   .bg-lime {
     background-color: var(--color-lime);
   }
+  .bg-lime\/10 {
+    background-color: color-mix(in srgb, #C9F227 10%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-lime) 10%, transparent);
+    }
+  }
   .bg-obsidian {
     background-color: var(--color-obsidian);
   }
@@ -407,6 +446,12 @@
       background-color: color-mix(in oklab, var(--color-obsidian) 90%, transparent);
     }
   }
+  .bg-red-400\/10 {
+    background-color: color-mix(in srgb, oklch(70.4% 0.191 22.216) 10%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-red-400) 10%, transparent);
+    }
+  }
   .px-4 {
     padding-inline: calc(var(--spacing) * 4);
   }
@@ -415,6 +460,9 @@
   }
   .py-1\.5 {
     padding-block: calc(var(--spacing) * 1.5);
+  }
+  .py-3 {
+    padding-block: calc(var(--spacing) * 3);
   }
   .py-4 {
     padding-block: calc(var(--spacing) * 4);
@@ -476,6 +524,10 @@
     --tw-font-weight: var(--font-weight-medium);
     font-weight: var(--font-weight-medium);
   }
+  .font-normal {
+    --tw-font-weight: var(--font-weight-normal);
+    font-weight: var(--font-weight-normal);
+  }
   .font-semibold {
     --tw-font-weight: var(--font-weight-semibold);
     font-weight: var(--font-weight-semibold);
@@ -490,6 +542,12 @@
   }
   .text-lime {
     color: var(--color-lime);
+  }
+  .text-red-300 {
+    color: var(--color-red-300);
+  }
+  .text-red-400 {
+    color: var(--color-red-400);
   }
   .text-silver {
     color: var(--color-silver);
@@ -506,6 +564,12 @@
   .uppercase {
     text-transform: uppercase;
   }
+  .placeholder-silver-dim::placeholder {
+    color: var(--color-silver-dim);
+  }
+  .accent-lime {
+    accent-color: var(--color-lime);
+  }
   .blur {
     --tw-blur: blur(8px);
     filter: var(--tw-blur, ) var(--tw-brightness, ) var(--tw-contrast, ) var(--tw-grayscale, ) var(--tw-hue-rotate, ) var(--tw-invert, ) var(--tw-saturate, ) var(--tw-sepia, ) var(--tw-drop-shadow, );
@@ -516,6 +580,14 @@
     backdrop-filter: var(--tw-backdrop-blur, ) var(--tw-backdrop-brightness, ) var(--tw-backdrop-contrast, ) var(--tw-backdrop-grayscale, ) var(--tw-backdrop-hue-rotate, ) var(--tw-backdrop-invert, ) var(--tw-backdrop-opacity, ) var(--tw-backdrop-saturate, ) var(--tw-backdrop-sepia, );
   }
   @media (hover: hover) {
+    .hover\:border-lime\/40:hover {
+      border-color: color-mix(in srgb, #C9F227 40%, transparent);
+    }
+    @supports (color: color-mix(in lab, red, red)) {
+      .hover\:border-lime\/40:hover {
+        border-color: color-mix(in oklab, var(--color-lime) 40%, transparent);
+      }
+    }
     .hover\:text-lime:hover {
       color: var(--color-lime);
     }
@@ -548,6 +620,9 @@
   .focus\:rounded-lg:focus {
     border-radius: var(--radius-lg);
   }
+  .focus\:border-lime:focus {
+    border-color: var(--color-lime);
+  }
   .focus\:bg-lime:focus {
     background-color: var(--color-lime);
   }
@@ -564,7 +639,14 @@
   .focus\:text-obsidian:focus {
     color: var(--color-obsidian);
   }
+  .focus\:outline-none:focus {
+    --tw-outline-style: none;
+    outline-style: none;
+  }
   @media (width >= 40rem) {
+    .sm\:col-span-2 {
+      grid-column: span 2 / span 2;
+    }
     .sm\:grid-cols-2 {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
