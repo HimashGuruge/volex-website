@@ -84,3 +84,46 @@
     @apply flex flex-col gap-3 rounded-xl border border-ink/10 bg-surface p-6;
   }
 }
+
+/* ── Scroll reveal (progressive enhancement, 2026-12-27) ─────────────
+   js/app.js adds .reveal to [data-reveal] elements and .is-visible when
+   they enter the viewport. Without JS — or with reduced motion — the
+   classes are never added, so content is never hidden. */
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ── Hover micro-interactions: subtle lift on cards and stage blocks ── */
+.card,
+.stage {
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.card:hover,
+.stage:hover {
+  transform: translateY(-3px);
+  border-color: rgb(63 98 18 / 0.35);
+  box-shadow: 0 10px 30px -15px rgb(17 24 39 / 0.25);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card:hover,
+  .stage:hover {
+    transform: none;
+  }
+}

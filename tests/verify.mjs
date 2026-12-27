@@ -187,3 +187,60 @@ test("compiled CSS defines the light-theme tokens", () => {
   assert.match(css, /--color-ink/, "output.css: missing --color-ink");
   assert.match(css, /--color-accent/, "output.css: missing --color-accent");
 });
+
+// ── Media & motion guards (real photos + scroll reveal, 2026-12-27) ───
+// The site ships curated Unsplash photos in assets/img/ and a progressive
+// scroll-reveal (data-reveal hooks + IntersectionObserver in js/app.js).
+// These guards keep both contracts intact without pulling a DOM library in.
+
+const IMG_TAGS = /<img\s[^>]*>/g;
+
+test("every page except contact.html ships at least one real photo", () => {
+  for (const page of PAGES.filter((p) => p !== "contact.html")) {
+    const html = readFileSync(join(root, page), "utf8");
+    const imgs = html.match(IMG_TAGS) || [];
+    assert.ok(imgs.length >= 1, `${page}: expected at least one <img>, found 0`);
+  }
+});
+
+test("every <img> src resolves to a file under assets/img/ on disk", () => {
+  for (const page of PAGES) {
+    const html = readFileSync(join(root, page), "utf8");
+    for (const m of html.matchAll(/<img\s[^>]*\bsrc="([^"]+)"/g)) {
+      assert.ok(m[1].startsWith("assets/img/"), `${page}: image src ${m[1]} must live under assets/img/`);
+      assert.ok(existsSync(join(root, m[1])), `${page}: broken image reference ${m[1]}`);
+    }
+  }
+});
+
+test("every <img> has alt text, explicit loading, and intrinsic width/height", () => {
+  let total = 0;
+  for (const page of PAGES) {
+    const html = readFileSync(join(root, page), "utf8");
+    for (const tag of html.match(IMG_TAGS) || []) {
+      total += 1;
+      assert.match(tag, /\balt="[^"]{3,}"/, `${page}: <img> needs descriptive alt text`);
+      assert.match(tag, /\bloading="(lazy|eager)"/, `${page}: <img> needs an explicit loading mode`);
+      assert.match(tag, /\bwidth="\d+"/, `${page}: <img> missing width (layout-shift guard)`);
+      assert.match(tag, /\bheight="\d+"/, `${page}: <img> missing height (layout-shift guard)`);
+    }
+  }
+  assert.ok(total >= 12, `expected a real photo set across the site, found ${total} <img> tags`);
+});
+
+test("scroll reveal: pages carry data-reveal hooks and app.js observes them", () => {
+  for (const page of PAGES) {
+    const html = readFileSync(join(root, page), "utf8");
+    const count = (html.match(/data-reveal/g) || []).length;
+    assert.ok(count >= 3, `${page}: expected data-reveal hooks, found ${count}`);
+  }
+  const app = readFileSync(join(root, "js", "app.js"), "utf8");
+  assert.match(app, /IntersectionObserver/, "js/app.js: missing IntersectionObserver reveal logic");
+  assert.match(app, /prefers-reduced-motion/, "js/app.js: reveal must respect prefers-reduced-motion");
+});
+
+test("compiled CSS defines the reveal styles", () => {
+  const css = readFileSync(join(root, "css", "output.css"), "utf8");
+  assert.match(css, /\.reveal\s*\{/, "css/output.css: missing .reveal rule");
+  assert.match(css, /\.is-visible/, "css/output.css: missing .is-visible state");
+});

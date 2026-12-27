@@ -192,9 +192,55 @@ function initContactForm() {
   });
 }
 
+function initReveal() {
+  const targets = Array.from(document.querySelectorAll("[data-reveal]"));
+  if (!targets.length) return;
+  // Respect the user's motion preference: never hide anything, skip entirely.
+  if (typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (!("IntersectionObserver" in window)) return;
+
+  // Stagger siblings that reveal together (grid cards, list rows).
+  const groups = new Map();
+  for (const el of targets) {
+    const parent = el.parentElement;
+    if (!groups.has(parent)) groups.set(parent, []);
+    groups.get(parent).push(el);
+  }
+  for (const list of groups.values()) {
+    list.forEach((el, i) => {
+      el.style.transitionDelay = `${Math.min(i * 60, 300)}ms`;
+      el.classList.add("reveal");
+    });
+  }
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        const el = entry.target;
+        observer.unobserve(el);
+        el.classList.add("is-visible");
+        // Hand control back to the base styles (.card hover etc.) once done.
+        el.addEventListener(
+          "transitionend",
+          () => {
+            el.classList.remove("reveal", "is-visible");
+            el.style.transitionDelay = "";
+          },
+          { once: true }
+        );
+      }
+    },
+    { threshold: 0.15, rootMargin: "0px 0px -40px 0px" }
+  );
+
+  for (const el of targets) observer.observe(el);
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   initNav();
   initYear();
   initFooter();
   initContactForm();
+  initReveal();
 });
