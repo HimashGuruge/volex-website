@@ -1,0 +1,5 @@
+# Scratch workspace for plan execution (git-ignored by design)
+.superpowers/
+
+# Only relevant if npm dependencies are ever added (none shipped)
+node_modules/

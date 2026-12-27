@@ -1,0 +1,12 @@
+{
+  "name": "nexora-website",
+  "version": "1.0.0",
+  "description": "NEXORA — AI-powered growth & creative company. Static marketing website.",
+  "private": true,
+  "scripts": {
+    "build": "tailwindcss -i css/input.css -o css/output.css",
+    "test": "node --test tests/"
+  },
+  "keywords": [],
+  "type": "commonjs"
+}
