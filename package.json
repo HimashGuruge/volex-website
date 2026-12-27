@@ -8,5 +8,9 @@
     "test": "node --test tests/verify.mjs tests/form.test.mjs"
   },
   "keywords": [],
-  "type": "commonjs"
+  "type": "commonjs",
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  }
 }

@@ -80,7 +80,13 @@
    * Empty/missing access key ⇒ honest fallback, never a fake "sent".
    */
   function submissionMode(cfg) {
-    var c = cfg || (typeof globalThis !== "undefined" && globalThis.CONFIG) || null;
+    // Classic-script `const CONFIG` is a global *lexical* binding, not a
+    // globalThis property (review C1) — check the bare binding first.
+    var c =
+      cfg ||
+      (typeof CONFIG !== "undefined" ? CONFIG : null) ||
+      (typeof globalThis !== "undefined" && globalThis.CONFIG) ||
+      null;
     var key = c && c.form && c.form.accessKey;
     return key && String(key).trim() !== "" ? "web3forms" : "mailto-fallback";
   }

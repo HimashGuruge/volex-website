@@ -127,7 +127,7 @@ function initContactForm() {
       return;
     }
 
-    const mode = window.FormLogic.submissionMode();
+    const mode = window.FormLogic.submissionMode(typeof CONFIG !== "undefined" ? CONFIG : null);
 
     if (mode === "mailto-fallback") {
       // Honest fallback: no key configured ⇒ never claim "sent".

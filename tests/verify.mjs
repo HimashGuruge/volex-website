@@ -31,6 +31,13 @@ test("compiled stylesheet exists", () => {
   assert.ok(existsSync(join(root, "css", "output.css")), "missing css/output.css");
 });
 
+test("og-image asset exists (referenced by every page's OG tag)", () => {
+  assert.ok(
+    existsSync(join(root, "assets", "img", "og-image.png")),
+    "missing assets/img/og-image.png — social shares would show a broken preview card"
+  );
+});
+
 for (const page of PAGES) {
   test(`${page}: head meta contract (title, description, canonical, OG)`, () => {
     const html = readFileSync(join(root, page), "utf8");
@@ -96,4 +103,38 @@ test("home has WebSite schema; inner pages have BreadcrumbList; contact has Cont
   }
   const contact = readFileSync(join(root, "contact.html"), "utf8");
   assert.match(contact, /"@type":\s*"ContactPage"/, "contact.html: missing ContactPage schema");
+});
+
+// ── Review fix pass (I3): nav-toggle contract + a11y structure ────────
+// Behaviour was browser-verified in Task 13 (toggle opens/closes, Escape
+// closes, aria-expanded flips, Tab order). These structural guards keep
+// the contract intact without pulling a DOM library into the suite.
+
+for (const page of PAGES) {
+  test(`${page}: mobile nav toggle contract (aria-expanded, aria-controls, hidden menu)`, () => {
+    const html = readFileSync(join(root, page), "utf8");
+    assert.match(html, /id="nav-toggle"[^>]*aria-expanded="false"/, `${page}: nav-toggle missing aria-expanded="false"`);
+    assert.match(html, /id="nav-toggle"[^>]*aria-controls="mobile-menu"/, `${page}: nav-toggle missing aria-controls="mobile-menu"`);
+    assert.match(html, /id="mobile-menu"[^>]*class="[^"]*\bhidden\b/, `${page}: mobile-menu missing hidden class`);
+  });
+
+  test(`${page}: skip link targets an existing #main`, () => {
+    const html = readFileSync(join(root, page), "utf8");
+    assert.match(html, /<a href="#main"[^>]*>Skip to content<\/a>/, `${page}: missing skip link`);
+    assert.match(html, /id="main"/, `${page}: skip-link target #main missing`);
+  });
+}
+
+test("contact.html: form status is a polite live region", () => {
+  const html = readFileSync(join(root, "contact.html"), "utf8");
+  assert.match(
+    html,
+    /id="form-status"[^>]*role="status"[^>]*aria-live="polite"/,
+    "contact.html: form-status missing role=status + aria-live=polite"
+  );
+});
+
+test("compiled CSS keeps the prefers-reduced-motion guard", () => {
+  const css = readFileSync(join(root, "css", "output.css"), "utf8");
+  assert.match(css, /prefers-reduced-motion/, "css/output.css: missing prefers-reduced-motion guard");
 });

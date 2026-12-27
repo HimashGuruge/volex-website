@@ -6,7 +6,12 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
+import vm from "node:vm";
+import { readFileSync } from "node:fs";
+import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
 
+const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const require = createRequire(import.meta.url);
 const { validateForm, buildSubmission, submissionMode } = require("../js/form-logic.js");
 
@@ -133,4 +138,20 @@ test("submissionMode: accessKey set → 'web3forms'", () => {
 test("submissionMode: missing form config → 'mailto-fallback'", () => {
   const mode = submissionMode({});
   assert.equal(mode, "mailto-fallback");
+});
+
+// ── Browser classic-script semantics (review C1 regression) ───────────
+// config.js declares `const CONFIG` at the top level of a classic script.
+// That creates a global *lexical* binding — NOT a globalThis property.
+// A no-arg submissionMode() must still see it in the browser, or the
+// Web3Forms path silently dies on launch day (reviewer finding C1).
+
+test("browser semantics: no-arg submissionMode() sees top-level const CONFIG (lexical binding)", () => {
+  const ctx = vm.createContext({ window: {} });
+  vm.runInContext(readFileSync(join(root, "js", "config.js"), "utf8"), ctx);
+  vm.runInContext(readFileSync(join(root, "js", "form-logic.js"), "utf8"), ctx);
+  // Simulate launch day: a real access key is configured.
+  vm.runInContext("CONFIG.form.accessKey = 'launch-key'", ctx);
+  const mode = vm.runInContext("window.FormLogic.submissionMode()", ctx);
+  assert.equal(mode, "web3forms");
 });
