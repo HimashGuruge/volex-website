@@ -1,9 +1,6 @@
 /**
  * Structural verification harness — node:test, zero dependencies.
  * Run: node --test tests/verify.mjs
- *
- * Staged checks: robots.txt / sitemap.xml assertions are added in Task 11
- * (they don't exist until then).
  */
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -59,3 +56,44 @@ for (const page of PAGES) {
     }
   });
 }
+
+// ── Task 11: SEO artifacts ────────────────────────────────────────────
+
+test("robots.txt exists, allows all, and points to the sitemap", () => {
+  assert.ok(existsSync(join(root, "robots.txt")), "missing robots.txt");
+  const robots = readFileSync(join(root, "robots.txt"), "utf8");
+  assert.match(robots, /User-agent:\s*\*/i, "robots.txt: missing User-agent: *");
+  assert.match(robots, /Sitemap:\s*https?:\/\/\S+\/sitemap\.xml/i, "robots.txt: missing Sitemap line");
+});
+
+test("sitemap.xml exists and lists all 8 pages", () => {
+  assert.ok(existsSync(join(root, "sitemap.xml")), "missing sitemap.xml");
+  const sitemap = readFileSync(join(root, "sitemap.xml"), "utf8");
+  assert.match(sitemap, /<urlset/, "sitemap.xml: missing <urlset>");
+  for (const page of PAGES) {
+    assert.ok(sitemap.includes(page), `sitemap.xml: missing ${page}`);
+  }
+});
+
+for (const page of PAGES) {
+  test(`${page}: has JSON-LD structured data`, () => {
+    const html = readFileSync(join(root, page), "utf8");
+    assert.match(html, /<script type="application\/ld\+json">/, `${page}: missing JSON-LD script`);
+  });
+
+  test(`${page}: Organization JSON-LD present`, () => {
+    const html = readFileSync(join(root, page), "utf8");
+    assert.match(html, /"@type":\s*"Organization"/, `${page}: missing Organization schema`);
+  });
+}
+
+test("home has WebSite schema; inner pages have BreadcrumbList; contact has ContactPage", () => {
+  const home = readFileSync(join(root, "index.html"), "utf8");
+  assert.match(home, /"@type":\s*"WebSite"/, "index.html: missing WebSite schema");
+  for (const page of PAGES.filter((p) => p !== "index.html")) {
+    const html = readFileSync(join(root, page), "utf8");
+    assert.match(html, /"@type":\s*"BreadcrumbList"/, `${page}: missing BreadcrumbList schema`);
+  }
+  const contact = readFileSync(join(root, "contact.html"), "utf8");
+  assert.match(contact, /"@type":\s*"ContactPage"/, "contact.html: missing ContactPage schema");
+});
