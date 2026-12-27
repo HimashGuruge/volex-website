@@ -1,4 +1,4 @@
-# NEXORA — Website Design Doc
+# VOLEX — Website Design Doc
 
 **Date:** 2026-12-27
 **Status:** Draft — pending builder review + user approval
@@ -8,7 +8,7 @@
 
 ## 1. Intent & Why
 
-NEXORA is a provisional brand for an **AI-powered growth & creative company** starting from Sri Lanka with international ambition. The website is its public face. It must communicate positioning *beyond a generic agency* — connected business growth systems (**GROWTH OS**, **SIGNAL → SALE**) — and turn visitors into real inquiries.
+VOLEX is the brand for an **AI-powered growth & creative company** starting from Sri Lanka with international ambition. The website is its public face. It must communicate positioning *beyond a generic agency* — connected business growth systems (**GROWTH OS**, **SIGNAL → SALE**) — and turn visitors into real inquiries.
 
 **Copy source:** `SPEC.md` (this folder) — the user's master prompt, persisted as the authoritative content file. All named content (7 services, 5 SIGNAL→SALE stages, 8 values, 9-step process, 6 industry engines, mission/vision, packages, pilot info) lives there. The builder writes polished website copy strictly from `SPEC.md`.
 
@@ -21,7 +21,7 @@ NEXORA is a provisional brand for an **AI-powered growth & creative company** st
 3. Fully responsive (mobile-first), accessible, fast.
 4. Complete technical SEO (meta, Open Graph, canonical, sitemap, robots, JSON-LD, semantic HTML).
 5. A **real** contact form: validated, submits via WhatsApp (see §9).
-6. Brand configurable in one file (name is provisional; tagline, contact details, colors as theme tokens).
+6. Brand configurable in one file (name settled as VOLEX but kept configurable; tagline, contact details, colors as theme tokens).
 7. Clear separation of **implemented** vs **planned** features. Future products (portal, dashboard, AI audit, AI assistant) are marked "Planned / Roadmap" — never faked.
 
 ## 3. Non-Goals (this build)
@@ -64,7 +64,7 @@ NEXORA is a provisional brand for an **AI-powered growth & creative company** st
 
 - **Palette:** Obsidian black (base), titanium silver (secondary), pure white (text), **electric lime** accent. *Call: lime over ice blue — distinctive and premium; ice blue is the generic SaaS look the spec says to avoid.* Exact values defined as Tailwind theme tokens (`@theme`), e.g. lime in the `#C8F031` range; all as CSS variables.
 - **Typography:** Space Grotesk (headings, wordmark) + Inter (body), loaded via Google Fonts with `preconnect` + `display=swap`. *Call.*
-- **Logo:** text wordmark "NEXORA" + a simple geometric SVG mark (configurable). *Call — no invented logo history.*
+- **Logo:** text wordmark "VOLEX" + a simple geometric SVG mark (configurable). *Call — no invented logo history.*
 - **Theme:** dark-first (obsidian) with light contrast sections; strong hierarchy, generous whitespace.
 - **Motion:** subtle scroll-reveal + hover states; respects `prefers-reduced-motion`.
 - **Components:** nav, footer, hero, section headers, cards (service / industry / package), SIGNAL→SALE stage timeline, form, badges ("Planned", "Pilot in progress"), CTA blocks.
@@ -107,7 +107,7 @@ PLAN.md               (implementation plan — next step)
 - **Fields:** full name*, business name, email*, WhatsApp number*, industry* (select: 6 industries + other), required services* (multi-select: 7 services), business goals (textarea), message (textarea).
 - **Validation:** client-side; required fields, email format, phone format; inline error messages; accessible (`aria-live`, bound labels).
 - **Submission:** the form POSTs to a third-party form service — **Web3Forms** (access-key only, free plan; Formspree as the alternative). Submissions are delivered to the business email. The success/error state reflects the service's **real** response — no fake "sent" message.
-- **Fallback:** if the service key is not configured, the form shows an honest notice and reveals the business email (mailto) so the visitor can still reach NEXORA. Never a silent fake success.
+- **Fallback:** if the service key is not configured, the form shows an honest notice and reveals the business email (mailto) so the visitor can still reach VOLEX. Never a silent fake success.
 - **Config:** `config.formService` (endpoint + access key), `config.email`, `config.domain` in `js/config.js`. The user creates a free account and supplies the key before launch.
 
 ## 10. SEO & Performance
@@ -152,4 +152,4 @@ PLAN.md               (implementation plan — next step)
 - Business email.
 - Social links (Facebook, Instagram, LinkedIn, TikTok).
 - Final domain (for canonical / sitemap / OG).
-- Confirmation of the provisional name "NEXORA" (configurable).
+- Confirmation of the brand name "VOLEX" (settled 2026-12-27; configurable).

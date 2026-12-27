@@ -1,5 +1,5 @@
 /**
- * NEXORA — interactive behavior.
+ * VOLEX — interactive behavior.
  * Classic script (no ES modules) so pages work over file:// as well as HTTP.
  * Reads CONFIG (js/config.js). Contact-form pure logic lives in
  * js/form-logic.js (loaded only on contact.html) — guarded here.

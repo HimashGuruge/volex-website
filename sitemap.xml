@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- TODO pre-launch: replace nexora.example with the real domain (also js/config.js → domain) -->
+<!-- TODO pre-launch: replace volex.example with the real domain (also js/config.js → domain) -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://nexora.example/index.html</loc></url>
-  <url><loc>https://nexora.example/about.html</loc></url>
-  <url><loc>https://nexora.example/services.html</loc></url>
-  <url><loc>https://nexora.example/industries.html</loc></url>
-  <url><loc>https://nexora.example/growth-os.html</loc></url>
-  <url><loc>https://nexora.example/case-studies.html</loc></url>
-  <url><loc>https://nexora.example/insights.html</loc></url>
-  <url><loc>https://nexora.example/contact.html</loc></url>
+  <url><loc>https://volex.example/index.html</loc></url>
+  <url><loc>https://volex.example/about.html</loc></url>
+  <url><loc>https://volex.example/services.html</loc></url>
+  <url><loc>https://volex.example/industries.html</loc></url>
+  <url><loc>https://volex.example/growth-os.html</loc></url>
+  <url><loc>https://volex.example/case-studies.html</loc></url>
+  <url><loc>https://volex.example/insights.html</loc></url>
+  <url><loc>https://volex.example/contact.html</loc></url>
 </urlset>

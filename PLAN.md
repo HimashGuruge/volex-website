@@ -1,5 +1,7 @@
 # NEXORA Website — Implementation Plan
 
+> **Historical record:** this is the original NEXORA-era build plan, kept as built. The brand is now **VOLEX** — current work lives in `docs/superpowers/plans/2026-12-27-volex-rebrand.md`.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Build an 8-page premium static marketing website for NEXORA (AI-powered growth & creative company) with Tailwind CSS, a real Web3Forms contact form, and complete technical SEO — no invented business data.

@@ -138,3 +138,26 @@ test("compiled CSS keeps the prefers-reduced-motion guard", () => {
   const css = readFileSync(join(root, "css", "output.css"), "utf8");
   assert.match(css, /prefers-reduced-motion/, "css/output.css: missing prefers-reduced-motion guard");
 });
+
+// ── VOLEX rebrand guards (Task 1) ─────────────────────────────────────
+// Shipped text files only. logo.svg / og-image.png are excluded here and
+// rewritten wholesale in Task 3, so they are not part of this scan.
+
+const SHIPPED_TEXT = [
+  ...PAGES, "js/config.js", "js/app.js", "js/form-logic.js",
+  "sitemap.xml", "robots.txt", "package.json"
+];
+
+test("rebrand: no shipped file still references NEXORA", () => {
+  for (const f of SHIPPED_TEXT) {
+    const body = readFileSync(join(root, f), "utf8");
+    assert.ok(!/nexora/i.test(body), `${f}: still contains "nexora"`);
+  }
+});
+
+test("rebrand: every page title contains VOLEX", () => {
+  for (const page of PAGES) {
+    const html = readFileSync(join(root, page), "utf8");
+    assert.match(html, /<title>[^<]*VOLEX[^<]*<\/title>/, `${page}: title missing VOLEX`);
+  }
+});

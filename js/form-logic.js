@@ -1,5 +1,5 @@
 /**
- * NEXORA — contact form pure logic (Task 10).
+ * VOLEX — contact form pure logic (Task 10).
  * No DOM access here: every function is pure and unit-tested
  * (tests/form.test.mjs). DOM wiring lives in js/app.js → initContactForm().
  *

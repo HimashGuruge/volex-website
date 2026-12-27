@@ -1,4 +1,4 @@
-# NEXORA — Master Business & Website Spec
+# VOLEX — Master Business & Website Spec
 
 > **Source:** Organized from the user's master prompt (2026-12-27). This is the **authoritative content source** for the website. The builder writes polished copy strictly from this spec and **never invents business data** (results, testimonials, prices, history, stats, client names).
 
@@ -6,11 +6,11 @@
 
 ## 1. Company Identity & Positioning
 
-- **Name:** NEXORA — *provisional, must stay configurable (easy to change).* Do not assume trademark, registration, or domain availability.
+- **Name:** VOLEX — *settled 2026-12-27, must stay configurable (easy to change).* Do not assume trademark, registration, or domain availability.
 - **Tagline:** "We Don't Just Market. We Engineer Growth."
 - **Positioning:** "Beyond a Marketing Agency."
 - **Concept:** An **AI-Powered Growth & Creative Company** combining five disciplines: Marketing, Technology, Creativity, Business Intelligence, Automation.
-- **Idea:** Not a generic agency (posts, page management, ads). NEXORA builds **connected digital growth systems** that: attract potential customers, capture genuine inquiries, convert inquiries into sales/bookings, retain customers, and measure/improve performance. Focus on **measurable business outcomes**, not just content or advertising.
+- **Idea:** Not a generic agency (posts, page management, ads). VOLEX builds **connected digital growth systems** that: attract potential customers, capture genuine inquiries, convert inquiries into sales/bookings, retain customers, and measure/improve performance. Focus on **measurable business outcomes**, not just content or advertising.
 
 ### Mission
 Help businesses grow through intelligent marketing, creative innovation, and connected technology.
@@ -285,6 +285,6 @@ Inspect existing files before modifying; understand structure; don't unnecessari
 1. Project Audit → 2. Brand & UI/UX → 3. Website Development → 4. SEO & Performance → 5. Functionality & Testing → 6. Final Review. Complete and verify each phase before the next.
 
 ### Final strategic direction
-NEXORA combines **CREATIVITY + MARKETING + AI + TECHNOLOGY + AUTOMATION + BUSINESS GROWTH.** Not just selling posts, designs, or ads — building **connected business growth systems.** Start in Sri Lanka, build the foundation properly, prove the model through real pilot projects, develop measurable results, build long-term relationships, gradually expand internationally.
+VOLEX combines **CREATIVITY + MARKETING + AI + TECHNOLOGY + AUTOMATION + BUSINESS GROWTH.** Not just selling posts, designs, or ads — building **connected business growth systems.** Start in Sri Lanka, build the foundation properly, prove the model through real pilot projects, develop measurable results, build long-term relationships, gradually expand internationally.
 
 **One clear message: WE DON'T JUST MARKET. WE ENGINEER GROWTH.**

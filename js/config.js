@@ -1,11 +1,11 @@
 /**
- * NEXORA — site configuration.
+ * VOLEX — site configuration.
  * All mutable brand/contact/domain/form values live here.
  * Empty strings are pre-launch placeholders — fill before launch.
  */
 const CONFIG = {
   brand: {
-    name: "NEXORA", // provisional — keep configurable (SPEC.md §1)
+    name: "VOLEX", // settled brand (2026-12-27) — keep configurable (SPEC.md §1)
     tagline: "We Don't Just Market. We Engineer Growth."
   },
 
